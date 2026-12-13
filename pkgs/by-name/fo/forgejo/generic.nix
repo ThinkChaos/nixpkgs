@@ -14,7 +14,8 @@
   buildGoModule,
   coreutils,
   forgejo,
-  git,
+  gitMinimal,
+  gitPackage ? gitMinimal,
   gzip,
   lib,
   makeWrapper,
@@ -77,7 +78,7 @@ buildGoModule rec {
   ];
 
   nativeCheckInputs = [
-    git
+    gitPackage
     openssh
     writableTmpDirAsHomeHook
   ];
@@ -181,7 +182,7 @@ buildGoModule rec {
       --prefix PATH : ${
         lib.makeBinPath [
           bash
-          git
+          gitPackage
           gzip
           openssh
         ]
